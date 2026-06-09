@@ -155,6 +155,14 @@ class Database:
         )
         self.conn.commit()
 
+    def set_balance(self, uid, gid, amount):
+        """잔액을 정확히 amount 로 설정 (관리자용)."""
+        self.conn.execute(
+            'UPDATE users SET balance=? WHERE user_id=? AND guild_id=?',
+            (amount, uid, gid)
+        )
+        self.conn.commit()
+
     def loss_penalty(self, uid, gid, bet):
         """도박 패배 시 베팅액의 추가 0.5배를 차감해 총 손실을 1.5배로 만든다.
         (베팅액은 게임 시작 때 이미 차감되어 있으므로 여기서는 0.5배만 추가 차감)
@@ -258,6 +266,15 @@ class Database:
             del inv[item_id]
         self._save_inv(uid, gid, inv)
         return True
+
+    def set_item(self, uid, gid, item_id, count):
+        """아이템 개수를 정확히 count 로 설정 (0 이하면 제거, 관리자용)."""
+        inv = self.get_inv(uid, gid)
+        if count <= 0:
+            inv.pop(item_id, None)
+        else:
+            inv[item_id] = count
+        self._save_inv(uid, gid, inv)
 
     # ── shop ──────────────────────────────────────────────────────────────
     def get_shop(self):

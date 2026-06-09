@@ -23,7 +23,7 @@ intents.members = True
 
 class GameTree(app_commands.CommandTree):
     """모든 슬래시 명령어 실행 전에 가입 여부를 검사하는 명령어 트리."""
-    EXEMPT = {'가입', '도움말'}
+    EXEMPT = {'가입', '도움말', '지급', '차감', '잔액설정', '아이템지급', '아이템설정'}
 
     async def interaction_check(self, interaction: discord.Interaction) -> bool:
         cmd = interaction.command
