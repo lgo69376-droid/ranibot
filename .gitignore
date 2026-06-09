@@ -1,0 +1,25 @@
+# ⚠️ 봇 토큰 — 절대 커밋 금지!
+.env
+
+# 데이터베이스 (유저 잔액/통계 등)
+*.db
+*.sqlite
+*.sqlite3
+
+# 로그
+*.log
+
+# 파이썬 캐시
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+venv/
+.venv/
+env/
+
+# OS / 에디터
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
